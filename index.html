@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="generator-card" aria-labelledby="app-title">
+      <div class="card-header">
+        <p class="eyebrow">Password Generator</p>
+        <h1 id="app-title">Generate custom passwords in seconds.</h1>
+        <p class="subtitle">
+          Choose the length and character types you want, then copy your password with one click.
+        </p>
+      </div>
+
+      <div class="output-panel">
+        <label class="output-label" for="password-output">Generated password</label>
+        <div class="output-row">
+          <input
+            id="password-output"
+            class="password-output"
+            type="text"
+            value=""
+            readonly
+            aria-live="polite"
+          >
+          <button id="copy-btn" class="secondary-btn" type="button">Copy</button>
+        </div>
+        <p id="status-message" class="status-message" role="status" aria-live="polite">
+          Your password will appear here.
+        </p>
+      </div>
+
+      <form id="generator-form" class="controls" novalidate>
+        <div class="length-block">
+          <div class="length-header">
+            <label for="length-range">Password length</label>
+            <output id="length-value" for="length-range length-number">12</output>
+          </div>
+          <div class="length-inputs">
+            <input
+              id="length-range"
+              name="length-range"
+              type="range"
+              min="8"
+              max="20"
+              value="12"
+            >
+            <input
+              id="length-number"
+              name="length-number"
+              type="number"
+              min="8"
+              max="20"
+              value="12"
+              inputmode="numeric"
+            >
+          </div>
+        </div>
+
+        <fieldset class="options-group">
+          <legend>Include characters</legend>
+
+          <label class="option-item" for="uppercase">
+            <input id="uppercase" name="uppercase" type="checkbox" checked>
+            <span>Uppercase letters</span>
+          </label>
+
+          <label class="option-item" for="lowercase">
+            <input id="lowercase" name="lowercase" type="checkbox" checked>
+            <span>Lowercase letters</span>
+          </label>
+
+          <label class="option-item" for="numbers">
+            <input id="numbers" name="numbers" type="checkbox" checked>
+            <span>Numbers</span>
+          </label>
+
+          <label class="option-item" for="symbols">
+            <input id="symbols" name="symbols" type="checkbox" checked>
+            <span>Symbols</span>
+          </label>
+        </fieldset>
+
+        <button class="primary-btn" type="submit">Generate Password</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
